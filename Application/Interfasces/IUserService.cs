@@ -7,7 +7,7 @@ namespace Application.Interfasces
 {
     public interface IUserService
     {
-
+        Task<AuthResponseDto?> GetByIdAsync(int userId);
         Task<AuthResponseDto> RegisterAsync(RegisterUserDto registerUserDto);
 
         Task<AuthResponseDto?> LoginAsync(LoginUserDto loginUserDto);

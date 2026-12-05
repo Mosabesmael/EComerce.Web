@@ -18,7 +18,7 @@ namespace EC_Web.Api.Controllers
         }
 
         [HttpPost("register")]
-        public async Task<ActionResult<UserDto>> Register(RegisterUserDto registerUserDto)
+        public async Task<ActionResult<AuthResponseDto>> Register(RegisterUserDto registerUserDto)
         {
             try
             {
@@ -38,7 +38,7 @@ namespace EC_Web.Api.Controllers
 
         [HttpPost("Login")]
 
-        public async Task<ActionResult<UserDto>> Login(LoginUserDto loginUserDto)
+        public async Task<ActionResult<AuthResponseDto>> Login(LoginUserDto loginUserDto)
         {
             try
             {

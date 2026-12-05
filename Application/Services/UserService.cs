@@ -108,7 +108,22 @@ namespace Application.Services
         }
 
 
+        public async Task<AuthResponseDto?> GetByIdAsync (int id)
+        {
+            var user = await _userRepository.GetUserAsync(id);
+            if (user is null)
+            {
+                return null;
+            }
+            return new AuthResponseDto
+            {
+                UserId = user.Id,
+                Name = user.Name,
+                Email = user.Email,
+                Token = string.Empty
+            };
 
+        }
 
 
     }

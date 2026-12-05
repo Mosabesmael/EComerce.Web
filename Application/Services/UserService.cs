@@ -10,11 +10,13 @@ namespace Application.Services
 {
     public class UserService : IUserService
     {
+        private readonly ITokenService _tokenService;
         private readonly IUserRepository _userRepository;
         private readonly IPasswordHasher _passwordHasher;
 
-        public UserService(IUserRepository userRepository, IPasswordHasher passwordHasher)
+        public UserService(IUserRepository userRepository, IPasswordHasher passwordHasher , ITokenService tokenService)
         {
+            _tokenService = tokenService;
             _userRepository = userRepository;
             _passwordHasher = passwordHasher;
         }
@@ -29,7 +31,7 @@ namespace Application.Services
             };
         }
 
-        public async Task<UserDto> RegisterAsync(RegisterUserDto registerUserDto)
+        public async Task<AuthResponseDto> RegisterAsync(RegisterUserDto registerUserDto)
         {
             if (string.IsNullOrWhiteSpace(registerUserDto.Name))
             {
@@ -57,12 +59,18 @@ namespace Application.Services
             user.PasswordHash = _passwordHasher.Hash(user, registerUserDto.Password);
 
             await _userRepository.AddAsync(user);
-            return ToDto(user);
+            return new AuthResponseDto
+            {
+                UserId = user.Id,
+                Name = user.Name,
+                Email = user.Email,
+                Token = _tokenService.GenerateToken(ToDto(user))
+            };
 
         }
 
 
-        public async Task<UserDto?> LoginAsync (LoginUserDto loginUserDto)
+        public async Task<AuthResponseDto?> LoginAsync (LoginUserDto loginUserDto)
         {
             if (string.IsNullOrWhiteSpace(loginUserDto.Email))
             {
@@ -89,7 +97,13 @@ namespace Application.Services
                 await _userRepository.UpdateAsync(user);
                 
             }
-            return ToDto(user);
+            return new AuthResponseDto
+            {
+                UserId = user.Id,
+                Name = user.Name,
+                Email = user.Email,
+                Token = _tokenService.GenerateToken(ToDto(user))
+            };
 
         }
 

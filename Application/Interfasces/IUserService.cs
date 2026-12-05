@@ -8,9 +8,9 @@ namespace Application.Interfasces
     public interface IUserService
     {
 
-        Task<UserDto> RegisterAsync(RegisterUserDto registerUserDto);
+        Task<AuthResponseDto> RegisterAsync(RegisterUserDto registerUserDto);
 
-        Task<UserDto?> LoginAsync(LoginUserDto loginUserDto);
+        Task<AuthResponseDto?> LoginAsync(LoginUserDto loginUserDto);
 
 
     }

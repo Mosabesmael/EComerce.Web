@@ -27,7 +27,8 @@ namespace Application.Services
             {
                 Id = user.Id,
                 Name = user.Name,
-                EMail = user.Email
+                EMail = user.Email,
+                Role = user.Role
             };
         }
 
@@ -64,6 +65,7 @@ namespace Application.Services
                 UserId = user.Id,
                 Name = user.Name,
                 Email = user.Email,
+                
                 Token = _tokenService.GenerateToken(ToDto(user))
             };
 

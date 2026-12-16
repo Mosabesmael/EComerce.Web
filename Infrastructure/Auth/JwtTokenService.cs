@@ -28,7 +28,8 @@ namespace Infrastructure.Auth
             var claims = new List<Claim>
             {
                 new Claim(JwtRegisteredClaimNames.Sub , userDto.Id.ToString()),
-                new Claim(JwtRegisteredClaimNames.Name , userDto.Name)
+                new Claim(JwtRegisteredClaimNames.Name , userDto.Name),
+                new Claim(ClaimTypes.Role , userDto.Role.ToString())
             };
             var keyBytes = Convert.FromBase64String(_jwtSettings.Key);
             if (keyBytes.Length < 32)

@@ -1,6 +1,7 @@
 ﻿using Application.DTOs.Product;
 using Application.Interfasces;
 using Application.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Identity.Client;
@@ -32,6 +33,8 @@ namespace EC_Web.Api.Controllers
             if (product is null) return NotFound();
             return Ok(product);
         }
+
+        [Authorize(Policy = "AdminOnly")]
         [HttpPost]
         public async Task<ActionResult<ProductDto>> Create(CreateProductDto dto)
         {
@@ -46,6 +49,7 @@ namespace EC_Web.Api.Controllers
             }
         }
 
+        [Authorize(Policy = "AdminOnly")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id , UpdateProductDto updateProductDto)
         {
@@ -60,6 +64,8 @@ namespace EC_Web.Api.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
+        [Authorize(Policy = "AdminOnly")]
         [HttpDelete("{id}")]
         public async Task<ActionResult>Delete (int id)
         {

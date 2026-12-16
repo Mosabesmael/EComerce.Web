@@ -1,6 +1,7 @@
 ﻿using Application.DTOs.Category;
 using Application.Interfasces;
 using Application.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.IO.Compression;
@@ -33,6 +34,7 @@ namespace EC_Web.Api.Controllers
             return Ok(category);
         }
 
+        [Authorize(Policy = "AdminOnly")]
         [HttpPost]
         public async Task<ActionResult<CategoryDto>> Create(CreateCategoryDto createCategoryDto)
         {
@@ -47,6 +49,8 @@ namespace EC_Web.Api.Controllers
                 return BadRequest( ex.Message ); 
             }
         }
+
+        [Authorize(Policy = "AdminOnly")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update (int id , UpdateCategoryDto updateCategoryDto)
         {
@@ -62,6 +66,7 @@ namespace EC_Web.Api.Controllers
             }
         }
 
+        [Authorize(Policy = "AdminOnly")]
         [HttpDelete("{id}")]
         public async Task<ActionResult> Delete (int id)
         {
